@@ -1,0 +1,43 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %} {{ item.name }} {% endblock %}
+
+{% block content %}
+<div>
+    <div>
+        <img src="{{ item.image.url }}" alt="{{ item.name }}" class="rounded-xl mx-auto" width="80%">
+    </div>
+    <div>
+        <h2 class="text-center mt-3 font-bold text-3xl">{{item.name}}</h2>
+        <h2 class="text-semibold mt-3 text-2xl">{{item.description}}</h2>
+        <h2 class="text-green-800 text-2xl">Price: #{{item.price}}</h2>
+        <h2>Sold by: {{item.created_by.username}}</h2>
+    </div>
+    <div>
+        <a href="#" class="inline-block mt-6 px-6 py-3 text-lg font-semibold bg-teal-500 rounded-xl hover:bg-red-300">Contact Seller.</a>
+    </div>
+</div>
+
+<div class="mt-5 px-6 py-12 rounded-xl">
+    <h2 class="text-bold mb-12 text-center text-2xl">Related Items</h2>
+
+    <div class="grid grid-cols-2 gap-20">
+        {% for item in related_items %}
+        <div>
+            <a href="{% url 'item:detail' item.id %}">
+                <div class="py-5">
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="rounded-t-xl">
+                </div>
+                <div>
+                    <h1 class="text-semibold text-3xl">{{ item.name }}</h1>
+                    <h2 class="text-2xl">Price {{ item.price }}</h2>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
+
